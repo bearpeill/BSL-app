@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSL Learn – British Sign Language</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --accent: #a78bfa;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      margin-bottom: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .logo-icon {
+      font-size: 1.8rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .nav-btn {
+      background: var(--card);
+      border: none;
+      color: var(--muted);
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--card-hover);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .daily-status {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn.back {
+      margin-bottom: 1.5rem;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid #334155;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .tip {
+      background: #1e293b;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 0 12px 12px 0;
+      color: var(--muted);
+    }
+
+    /* Alphabet & Signs grids */
+    .alphabet-grid, .signs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .letter-card, .sign-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      border: 1px solid #334155;
+      transition: transform 0.15s;
+    }
+
+    .letter-card:hover, .sign-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .letter-card .letter {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .letter-card .desc, .sign-card .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .sign-card h3 {
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .resources {
+      margin-top: 2rem;
+      padding: 1.2rem;
+      background: var(--card);
+      border-radius: var(--radius);
+    }
+
+    .resources a {
+      color: var(--primary);
+    }
+
+    /* Games */
+    .game-menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: inherit;
+    }
+
+    .game-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .game-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .game-area {
+      margin-top: 1rem;
+    }
+
+    .game-area.hidden {
+      display: none;
+    }
+
+    .game-area h3 {
+      margin-bottom: 1rem;
+    }
+
+    .quiz-question {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.8rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .option-btn {
+      background: var(--card);
+      border: 2px solid #475569;
+      color: var(--text);
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .score-display {
+      text-align: center;
+      margin: 1.5rem 0;
+      font-size: 1.2rem;
+    }
+
+    .timer {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Memory game */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .memory-card {
+      aspect-ratio: 1;
+      background: var(--card);
+      border: 2px solid #475569;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .memory-card.flipped, .memory-card.matched {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.6rem; }
+      .stats { gap: 1rem; }
+      .memory-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🤟</span>
+        <span>BSL Learn</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value" id="streak">0</span> 🔥
+        </div>
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-btn active" data-section="dashboard">Home</button>
+      <button class="nav-btn" data-section="alphabet">Alphabet</button>
+      <button class="nav-btn" data-section="signs">Signs</button>
+      <button class="nav-btn" data-section="games">Games</button>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Dashboard -->
+      <section id="dashboard" class="section active">
+        <div class="hero">
+          <h1>Learn British Sign Language</h1>
+          <p>Practice every day to keep your streak alive and level up your BSL skills.</p>
+          <div class="daily-status" id="daily-status">
+            <span>Today's practice: </span>
+            <strong id="practiced-today">Not yet</strong>
+          </div>
+          <button class="btn primary" id="practice-btn">Mark Today as Practiced</button>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>🎯 Quick Start</h3>
+            <p>Learn the two-handed BSL fingerspelling alphabet – the foundation of spelling names and new words.</p>
+            <button class="btn" data-goto="alphabet">Go to Alphabet</button>
+          </div>
+          <div class="card">
+            <h3>🎮 Play Games</h3>
+            <p>Test yourself with quizzes, matching games and speed challenges. Earn points!</p>
+            <button class="btn" data-goto="games">Play Now</button>
+          </div>
+          <div class="card">
+            <h3>📚 Common Signs</h3>
+            <p>Useful everyday signs: greetings, people, feelings and more.</p>
+            <button class="btn" data-goto="signs">Browse Signs</button>
+          </div>
+        </div>
+
+        <div class="tip">
+          <strong>Tip:</strong> BSL is a two-handed alphabet (different from ASL). Always use your dominant hand as the “active” hand.
+        </div>
+      </section>
+
+      <!-- Alphabet -->
+      <section id="alphabet" class="section">
+        <h2>BSL Fingerspelling Alphabet</h2>
+        <p class="subtitle">Two-handed system. Dominant hand does most of the work. Practice spelling your name!</p>
+        <div class="alphabet-grid" id="alphabet-grid"></div>
+        <div class="resources">
+          <p>For best learning, also watch videos:</p>
+          <ul>
+            <li><a href="https://www.british-sign.co.uk/bsl-fingerspelling-alphabet-chart" target="_blank" rel="noopener">Free printable chart (british-sign.co.uk)</a></li>
+            <li><a href="https://commandinghands.co.uk" target="_blank" rel="noopener">Commanding Hands free videos</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Signs -->
+      <section id="signs" class="section">
+        <h2>Common Beginner Signs</h2>
+        <p class="subtitle">These are approximate descriptions – watch real BSL videos for exact movement and facial expression.</p>
+        <div class="signs-grid" id="signs-grid"></div>
+      </section>
+
+      <!-- Games -->
+      <section id="games" class="section">
+        <h2>Games</h2>
+        <div class="game-menu" id="game-menu">
+          <button class="game-card" data-game="quiz">
+            <span class="game-icon">❓</span>
+            <h3>Quiz</h3>
+            <p>Multiple choice questions about letters & signs</p>
+          </button>
+          <button class="game-card" data-game="match">
+            <span class="game-icon">🔗</span>
+            <h3>Letter Match</h3>
+            <p>Match the letter to its description</p>
+          </button>
+          <button class="game-card" data-game="memory">
+            <span class="game-icon">🃏</span>
+            <h3>Memory</h3>
+            <p>Find matching pairs</p>
+          </button>
+          <button class="game-card" data-game="speed">
+            <span class="game-icon">⚡</span>
+            <h3>Speed Challenge</h3>
+            <p>Identify as many as you can in 60 seconds</p>
+          </button>
+        </div>
+
+        <div id="game-area" class="game-area hidden">
+          <button class="btn back" id="back-to-games">← Back to Games</button>
+          <div id="game-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made for learning • Data saved locally in your browser • Deploy on GitHub Pages</p>
+    </footer>
+  </div>
+
+  <script>
+    // ===== Data =====
+    const alphabet = [
+      { letter: "A", desc: "Index finger of dominant hand touches the tip of the non-dominant thumb." },
+      { letter: "B", desc: "Both hands form O-shapes and touch together (like binoculars)." },
+      { letter: "C", desc: "Dominant hand forms a C-shape with index and thumb." },
+      { letter: "D", desc: "Non-dominant index up; dominant hand forms a C around its tip." },
+      { letter: "E", desc: "Index of dominant hand touches tip of non-dominant index finger." },
+      { letter: "F", desc: "Two fingers of each hand extended and crossed/resting on each other." },
+      { letter: "G", desc: "Both hands in loose fists, dominant fist rests on top of the other." },
+      { letter: "H", desc: "Both index fingers parallel and touching along their length (often a small swipe)." },
+      { letter: "I", desc: "Index of dominant hand touches tip of non-dominant middle finger." },
+      { letter: "J", desc: "Starts like I, then curves downward to form the letter J shape." },
+      { letter: "K", desc: "Non-dominant index up; dominant hand makes a V-shape touching the knuckle." },
+      { letter: "L", desc: "Non-dominant hand flat; dominant index and thumb form an L on it." },
+      { letter: "M", desc: "Three fingers of dominant hand rest on the palm of the non-dominant hand." },
+      { letter: "N", desc: "Two fingers of dominant hand rest on the palm of the non-dominant hand." },
+      { letter: "O", desc: "Index of dominant hand touches tip of non-dominant ring finger." },
+      { letter: "P", desc: "Dominant hand forms a circle (index + thumb) touching non-dominant index." },
+      { letter: "Q", desc: "Similar to G but with a small circular movement." },
+      { letter: "R", desc: "Dominant index and middle fingers crossed, resting on non-dominant hand." },
+      { letter: "S", desc: "Dominant little finger hooks around non-dominant little finger." },
+      { letter: "T", desc: "Dominant index rests across the non-dominant index (like a T)." },
+      { letter: "U", desc: "Index of dominant hand touches tip of non-dominant little finger." },
+      { letter: "V", desc: "Two fingers of dominant hand spread in a V on the non-dominant palm." },
+      { letter: "W", desc: "Three fingers of dominant hand spread on the non-dominant palm." },
+      { letter: "X", desc: "Dominant index bent and crosses the non-dominant index." },
+      { letter: "Y", desc: "Dominant hand forms a Y-shape (thumb + little finger) on non-dominant hand." },
+      { letter: "Z", desc: "Dominant index draws a Z shape in the air or on the non-dominant hand." }
+    ];
+
+    const signs = [
+      { name: "Hello", desc: "Open hand moves away from the side of the forehead in a small arc (greeting)." },
+      { name: "Thank you", desc: "Fingers of flat hand touch chin then move forward and down." },
+      { name: "Please", desc: "Flat hand circles on the chest." },
+      { name: "Sorry", desc: "Fist circles on the chest." },
+      { name: "Yes", desc: "Fist nods up and down (like a head nod)." },
+      { name: "No", desc: "Index and middle finger close onto the thumb (like a pinching motion)." },
+      { name: "Me / I", desc: "Index finger points to own chest." },
+      { name: "You", desc: "Index finger points toward the other person." },
+      { name: "Name", desc: "Two fingers of dominant hand tap the side of the non-dominant index." },
+      { name: "Friend", desc: "Index fingers link together then separate slightly." },
+      { name: "Family", desc: "Fingers of both hands interlock and circle." },
+      { name: "Happy", desc: "Flat hands brush upward on the chest with a happy facial expression." },
+      { name: "Sad", desc: "Hands move downward in front of the face with sad expression." },
+      { name: "Good", desc: "Thumb up or flat hand moves forward from chin." },
+      { name: "Bad", desc: "Thumb down or hand flicks downward." },
+      { name: "Eat", desc: "Fingers bring imaginary food to the mouth." },
+      { name: "Drink", desc: "C-handshape tilts toward the mouth as if holding a cup." },
+      { name: "Home", desc: "Flat hand taps the side of the cheek twice." },
+      { name: "School", desc: "Flat hands clap together or N-handshape moves side to side." },
+      { name: "Work", desc: "Fists knock together or dominant fist hammers on non-dominant." }
+    ];
+
+    // ===== State =====
+    let state = {
+      streak: 0,
+      score: 0,
+      lastPractice: null,
+      practicedToday: false
+    };
+
+    // ===== Storage =====
+    function loadState() {
+      const saved = localStorage.getItem("bslLearn");
+      if (saved) {
+        state = JSON.parse(saved);
+        checkStreak();
+      }
+      updateUI();
+    }
+
+    function saveState() {
+      localStorage.setItem("bslLearn", JSON.stringify(state));
+      updateUI();
+    }
+
+    function checkStreak() {
+      const today = new Date().toDateString();
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+      if (state.lastPractice === today) {
+        state.practicedToday = true;
+      } else if (state.lastPractice === yesterday) {
+        state.practicedToday = false;
+      } else if (state.lastPractice && state.lastPractice !== yesterday) {
+        state.streak = 0;
+        state.practicedToday = false;
+      }
+    }
+
+    function markPracticed() {
+      const today = new Date().toDateString();
+      if (state.lastPractice !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toDateString();
+        if (state.lastPractice === yesterday || state.streak === 0) {
+          state.streak += 1;
+        } else {
+          state.streak = 1;
+        }
+        state.lastPractice = today;
+        state.practicedToday = true;
+        state.score += 10;
+        saveState();
+      }
+    }
+
+    function addScore(points) {
+      state.score += points;
+      saveState();
+    }
+
+    function updateUI() {
+      document.getElementById("streak").textContent = state.streak;
+      document.getElementById("score").textContent = state.score;
+      document.getElementById("practiced-today").textContent = state.practicedToday ? "Done ✅" : "Not yet";
+      document.getElementById("practiced-today").style.color = state.practicedToday ? "var(--success)" : "var(--danger)";
+    }
+
+    // ===== Navigation =====
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.section).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const section = btn.dataset.goto;
+        document.querySelector(`.nav-btn[data-section="${section}"]`).click();
+      });
+    });
+
+    document.getElementById("practice-btn").addEventListener("click", markPracticed);
+
+    // ===== Render Alphabet & Signs =====
+    function renderAlphabet() {
+      const grid = document.getElementById("alphabet-grid");
+      grid.innerHTML = alphabet.map(a => `
+        <div class="letter-card">
+          <div class="letter">${a.letter}</div>
+          <div class="desc">${a.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderSigns() {
+      const grid = document.getElementById("signs-grid");
+      grid.innerHTML = signs.map(s => `
+        <div class="sign-card">
+          <h3>${s.name}</h3>
+          <div class="desc">${s.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    // ===== Games =====
+    const gameMenu = document.getElementById("game-menu");
+    const gameArea = document.getElementById("game-area");
+    const gameContent = document.getElementById("game-content");
+
+    document.getElementById("back-to-games").addEventListener("click", () => {
+      gameArea.classList.add("hidden");
+      gameMenu.style.display = "grid";
+    });
+
+    document.querySelectorAll(".game-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const game = card.dataset.game;
+        gameMenu.style.display = "none";
+        gameArea.classList.remove("hidden");
+        if (game === "quiz") startQuiz();
+        if (game === "match") startMatch();
+        if (game === "memory") startMemory();
+        if (game === "speed") startSpeed();
+      });
+    });
+
+    // --- Quiz ---
+    function startQuiz() {
+      let current = 0;
+      let correct = 0;
+      const questions = generateQuizQuestions(8);
+
+      function showQuestion() {
+        if (current >= questions.length) {
+          gameContent.innerHTML = `
+            <h3>Quiz Complete!</h3>
+            <div class="score-display">You got ${correct} / ${questions.length} correct</div>
+            <p style="text-align:center;color:var(--muted)">+${correct * 5} points</p>
+            <button class="btn primary" onclick="document.getElementById('back-to-games').click()">Back</button>
+          `;
+          addScore(correct * 5);
+          markPracticed();
+          return;
+        }
+
+        const q = questions[current];
+        gameContent.innerHTML = `
+          <div class="quiz-question">${q.question}</div>
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn" data-i="${i}">${opt}</button>
+            `).join("")}
+          </div>
+          <div class="score-display">Question ${current + 1} of ${questions.length}</div>
+        `;
+
+        document.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = +btn.dataset.i;
+            if (idx === q.answer) {
+              btn.classList.add("correct");
+              correct++;
+            } else {
+              btn.classList.add("wrong");
+              document.querySelectorAll(".option-btn")[q.answer].classList.add("correct");
+            }
+            setTimeout(() => {
+              current++;
+              showQuestion();
+            }, 900);
+          });
+        });
+      }
+
+      showQuestion();
+    }
+
+    function generateQuizQuestions(n) {
+      const qs = [];
+      for (let i = 0; i < n; i++) {
+        if (Math.random() > 0.4) {
+          const item = alphabet[Math.floor(Math.random() * alphabet.length)];
+          const options = [item.letter];
+          while (options.length < 4) {
+            const r = alphabet[Math.floor(Math.random() * alphabet.length)].letter;
+            if (!options.includes(r)) options.push(r);
+          }
+          shuffle(options);
+          qs.push({
+            question: `Which letter is this?\n"${item.desc}"`,
+            options,
+            answer: options.indexOf(item.letter)
+          });
+        } else {
+          const item = signs[Math.floor(Math.random() * signs.length)];
+          const options = [item.name];
+          while (options.length < 4) {
+            const r = signs[Math.floor(Math.random() * signs.length)].name;
+            if (!options.includes(r)) options.push(r);
+          }
+          shuffle(options);
+          qs.push({
+            question: `Which sign is described?\n"${item.desc}"`,
+            options,
+            answer: options.indexOf(item.name)
+          });
+        }
+      }
+      return qs;
+    }
+
+    // --- Match ---
+    function startMatch() {
+      let score = 0;
+      let remaining = 6;
+      const items = shuffle([...alphabet]).slice(0, 6);
+
+      function next() {
+        if (remaining === 0) {
+          gameContent.innerHTML = `
+            <h3>Matching Complete!</h3>
+            <div class="score-display">Score: ${score}/6</div>
+            <p style="text-align:center;color:var(--muted)">+${score * 4} points</p>
+            <button class="btn primary" onclick="document.getElementById('back-to-games').click()">Back</button>
+          `;
+          addScore(score * 4);
+          markPracticed();
+          return;
+        }
+
+        const item = items[6 - remaining];
+        const options = [item.letter];
+        while (options.length < 4) {
+          const r = alphabet[Math.floor(Math.random() * alphabet.length)].letter;
+          if (!options.includes(r)) options.push(r);
+        }
+        shuffle(options);
+
+        gameContent.innerHTML = `
+          <div class="quiz-question">Match the description to the letter:<br><em style="font-size:1rem;color:var(--muted)">${item.desc}</em></div>
+          <div class="options">
+            ${options.map(o => `<button class="option-btn">${o}</button>`).join("")}
+          </div>
+          <div class="score-display">Remaining: ${remaining}</div>
+        `;
+
+        document.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (btn.textContent === item.letter) {
+              btn.classList.add("correct");
+              score++;
+            } else {
+              btn.classList.add("wrong");
+            }
+            setTimeout(() => {
+              remaining--;
+              next();
+            }, 700);
+          });
+        });
+      }
+      next();
+    }
+
+    // --- Memory ---
+    function startMemory() {
+      const pairs = shuffle([...alphabet]).slice(0, 6);
+      const cards = [];
+      pairs.forEach(p => {
+        cards.push({ id: p.letter, content: p.letter, type: "letter" });
+        cards.push({ id: p.letter, content: p.letter, type: "match" });
+      });
+      shuffle(cards);
+
+      let flipped = [];
+      let matched = 0;
+      let lock = false;
+
+      gameContent.innerHTML = `
+        <h3>Memory Match</h3>
+        <p style="text-align:center;color:var(--muted);margin-bottom:1rem">Find the matching letters</p>
+        <div class="memory-grid" id="memory-grid"></div>
+        <div class="score-display">Matched: <span id="matched-count">0</span>/6</div>
+      `;
+
+      const grid = document.getElementById("memory-grid");
+      cards.forEach((c, i) => {
+        const div = document.createElement("div");
+        div.className = "memory-card";
+        div.dataset.index = i;
+        div.textContent = "?";
+        div.addEventListener("click", () => flip(i, div));
+        grid.appendChild(div);
+      });
+
+      function flip(i, el) {
+        if (lock || el.classList.contains("flipped") || el.classList.contains("matched")) return;
+        el.classList.add("flipped");
+        el.textContent = cards[i].content;
+        flipped.push({ i, el });
+
+        if (flipped.length === 2) {
+          lock = true;
+          const [a, b] = flipped;
+          if (cards[a.i].id === cards[b.i].id) {
+            a.el.classList.add("matched");
+            b.el.classList.add("matched");
+            matched++;
+            document.getElementById("matched-count").textContent = matched;
+            flipped = [];
+            lock = false;
+            if (matched === 6) {
+              setTimeout(() => {
+                gameContent.innerHTML = `
+                  <h3>Well done!</h3>
+                  <div class="score-display">All pairs found!</div>
+                  <p style="text-align:center;color:var(--muted)">+30 points</p>
+                  <button class="btn primary" onclick="document.getElementById('back-to-games').click()">Back</button>
+                `;
+                addScore(30);
+                markPracticed();
+              }, 600);
+            }
+          } else {
+            setTimeout(() => {
+              a.el.classList.remove("flipped");
+              b.el.classList.remove("flipped");
+              a.el.textContent = "?";
+              b.el.textContent = "?";
+              flipped = [];
+              lock = false;
+            }, 800);
+          }
+        }
+      }
+    }
+
+    // --- Speed ---
+    function startSpeed() {
+      let time = 60;
+      let score = 0;
+      let currentItem = null;
+
+      gameContent.innerHTML = `
+        <div class="timer" id="timer">60</div>
+        <div class="quiz-question" id="speed-q"></div>
+        <div class="options" id="speed-options"></div>
+        <div class="score-display">Score: <span id="speed-score">0</span></div>
+      `;
+
+      const timerEl = document.getElementById("timer");
+      const qEl = document.getElementById("speed-q");
+      const optEl = document.getElementById("speed-options");
+      const scoreEl = document.getElementById("speed-score");
+
+      function nextItem() {
+        currentItem = alphabet[Math.floor(Math.random() * alphabet.length)];
+        qEl.innerHTML = `What letter is this?<br><em style="font-size:0.95rem;color:var(--muted)">${currentItem.desc}</em>`;
+        const options = [currentItem.letter];
+        while (options.length < 4) {
+          const r = alphabet[Math.floor(Math.random() * alphabet.length)].letter;
+          if (!options.includes(r)) options.push(r);
+        }
+        shuffle(options);
+        optEl.innerHTML = options.map(o => `<button class="option-btn">${o}</button>`).join("");
+        document.querySelectorAll("#speed-options .option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (btn.textContent === currentItem.letter) {
+              score++;
+              scoreEl.textContent = score;
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("wrong");
+            }
+            setTimeout(nextItem, 400);
+          });
+        });
+      }
+
+      nextItem();
+
+      const interval = setInterval(() => {
+        time--;
+        timerEl.textContent = time;
+        if (time <= 0) {
+          clearInterval(interval);
+          gameContent.innerHTML = `
+            <h3>Time's up!</h3>
+            <div class="score-display">You scored ${score}</div>
+            <p style="text-align:center;color:var(--muted)">+${score * 3} points</p>
+            <button class="btn primary" onclick="document.getElementById('back-to-games').click()">Back</button>
+          `;
+          addScore(score * 3);
+          markPracticed();
+        }
+      }, 1000);
+    }
+
+    // ===== Helpers =====
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // ===== Init =====
+    loadState();
+    renderAlphabet();
+    renderSigns();
+  </script>
+</body>
+</html>
